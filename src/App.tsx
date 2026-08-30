@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import {
   HashRouter,
   Routes,
@@ -10,10 +9,8 @@ import Navbar from "@/components/Navbar"
 import Dashboard from "@/pages/Dashboard"
 import Birthdays from "@/pages/Birthdays"
 
-import { initializeDatabase } from "@/database/setup"
 import Settings from "./pages/Settings"
 import Anniversaries from "./pages/Anniversaries"
-import { useNotificationTimer } from "./hooks/useNotificationTimer"
 import { useAppInitializer } from "./hooks/useAppInitializer"
 
 function App() {

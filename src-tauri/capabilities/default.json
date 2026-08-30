@@ -24,6 +24,9 @@
     "fs:allow-download-read",
     "fs:allow-download-write",
     "fs:allow-desktop-read",
-    "fs:allow-desktop-write"
+    "fs:allow-desktop-write",
+    "autostart:allow-enable",
+    "autostart:allow-disable",
+    "autostart:allow-is-enabled"
   ]
 }
