@@ -2,32 +2,23 @@ import type { Anniversary } from "@/types/anniversary"
 
 import type { Birthday } from "@/types/birthday"
 
-import {getTodaysBirthdays} from "@/utils/birthdayUtils"
-
-import {getTodaysAnniversaries} from "@/utils/anniversaryUtils"
 
 export function buildTodayMessage(
     birthdays: Birthday[],
     anniversaries: Anniversary[]
 ) {
-    const birthdaysToday =
-        getTodaysBirthdays(birthdays)
-
-    const anniversariesToday =
-        getTodaysAnniversaries(anniversaries)
-
     const lines: string[] = []
 
-    if (birthdaysToday.length > 0) {
+    if (birthdays.length > 0) {
 
         lines.push("🎂 Birthdays")
 
-        birthdaysToday.forEach((birthday) =>
+        birthdays.forEach((birthday) =>
             lines.push(`• ${birthday.title}`)
         )
     }
 
-    if (anniversariesToday.length > 0) {
+    if (anniversaries.length > 0) {
 
         if (lines.length > 0) {
             lines.push("")
@@ -35,9 +26,13 @@ export function buildTodayMessage(
 
         lines.push("💍 Anniversaries")
 
-        anniversariesToday.forEach((anniversary) =>
+        anniversaries.forEach((anniversary) =>
             lines.push(`• ${anniversary.title}`)
         )
+    }
+
+    if (anniversaries.length === 0 && birthdays.length === 0) {
+        lines.push("No birthdays or anniversaries today.")
     }
 
     return lines.join("\n")

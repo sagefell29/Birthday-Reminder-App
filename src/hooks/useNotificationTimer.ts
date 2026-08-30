@@ -1,65 +1,61 @@
-import { useEffect } from "react"
+import { useEffect } from "react";
 
-import { notify } from "@/services/notificationService"
+import { notify } from "@/services/notificationService";
 
-import { getBirthdays } from "@/services/birthdayService"
-import { getTodaysBirthdays } from "@/utils/birthdayUtils"
+import { getBirthdays } from "@/services/birthdayService";
+import { getTodaysBirthdays } from "@/utils/birthdayUtils";
 
-import { getAnniversaries } from "@/services/anniversaryService"
-import { getTodaysAnniversaries } from "@/utils/anniversaryUtils"
+import { getAnniversaries } from "@/services/anniversaryService";
+import { getTodaysAnniversaries } from "@/utils/anniversaryUtils";
 
 import {
-    buildTodayMessage,
-    wasNotificationSentToday,
-    markNotificationSent,
-} from "@/utils/notificationUtils"
+  buildTodayMessage,
+  wasNotificationSentToday,
+  markNotificationSent,
+} from "@/utils/notificationUtils";
 
-const CHECK_INTERVAL = 60 * 1000 // 1 minute
+const CHECK_INTERVAL = 60 * 1000; // 1 minute
 
-export async function useNotificationTimer() {
+export function useNotificationTimer() {
+  useEffect(() => {
+    async function checkNotifications() {
+      try {
+        const alreadySent = wasNotificationSentToday();
 
-    const birthdays = getBirthdays()
-    const todaysBirthdays = getTodaysBirthdays(await birthdays)
+        console.log("[NotificationTimer] Already sent today:", alreadySent);
 
-    const anniversaries = getAnniversaries()
-    const todaysAnniversaries = getTodaysAnniversaries(await anniversaries)
+        if (alreadySent) {
+          console.log(
+            "[NotificationTimer] Skipping - notification already sent today.",
+          );
 
-    useEffect(() => {
-
-        function checkNotifications() {
-
-            if (wasNotificationSentToday()) {
-                return
-            }
-
-            const message = buildTodayMessage(
-                todaysBirthdays,
-                todaysAnniversaries
-            )
-
-            if (!message) {
-                return
-            }
-
-            notify(
-                "Today's Events",
-                message
-            )
-
-            markNotificationSent()
+          return;
         }
 
-        checkNotifications()
+        const birthdays = await getBirthdays();
 
-        const interval = setInterval(
-            checkNotifications,
-            CHECK_INTERVAL
-        )
+        const anniversaries = await getAnniversaries();
 
-        return () => clearInterval(interval)
+        const todaysBirthdays = getTodaysBirthdays(birthdays);
 
-    }, [
-        todaysBirthdays,
-        todaysAnniversaries,
-    ])
+        const todaysAnniversaries = getTodaysAnniversaries(anniversaries);
+
+        const message = buildTodayMessage(todaysBirthdays, todaysAnniversaries);
+
+        console.log("[NotificationTimer] Built message:", message);
+
+        await notify("Today's Events", message);
+
+        markNotificationSent();
+      } catch (error) {
+        console.error("[NotificationTimer] Notification check failed:", error);
+      }
+    }
+
+    checkNotifications();
+
+    const interval = setInterval(checkNotifications, CHECK_INTERVAL);
+
+    return () => clearInterval(interval);
+  }, []);
 }
