@@ -42,6 +42,7 @@ Built as a learning and portfolio project using modern frontend and desktop tech
 ### Import / Export
 
 * Export birthday database to JSON
+* Export birthdays and anniversaries as recurring `.ics` calendar events for import into Google Calendar
 * Import birthdays from JSON
 * Duplicate-safe imports
 * Error handling and user feedback

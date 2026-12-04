@@ -1,5 +1,6 @@
 import {
     exportEvents,
+    exportCalendarEvents,
     importEvents,
 } from "@/services/importExportService"
 
@@ -11,6 +12,9 @@ export function useImportExport(
 ) {
 
     const exportOperation =
+        useAsyncOperation()
+
+    const calendarExportOperation =
         useAsyncOperation()
 
     const importOperation =
@@ -50,12 +54,30 @@ export function useImportExport(
         await reloadData()
     }
 
+    async function handleCalendarExport() {
+        const result = await calendarExportOperation.execute(
+            exportCalendarEvents
+        )
+
+        if (!result) {
+            return
+        }
+
+        if (result.success) {
+            calendarExportOperation.setSuccessMessage(result.message)
+        } else {
+            calendarExportOperation.setErrorMessage(result.message)
+        }
+    }
+
     return {
 
         handleImport,
         handleExport,
+        handleCalendarExport,
 
         exportOperation,
+        calendarExportOperation,
         importOperation,
     }
 }
