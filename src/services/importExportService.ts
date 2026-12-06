@@ -75,7 +75,7 @@ function createCalendarEvent(
         : `${type}-${id}@birthday-reminder-app`
     const eventTitle = type === "birthday"
         ? `${title}'s Birthday`
-        : title
+        : `${title} - Anniversary`
     const lines = [
         "BEGIN:VEVENT",
         `UID:${uid}`,
@@ -86,8 +86,9 @@ function createCalendarEvent(
         `SUMMARY:${escapeCalendarText(eventTitle)}`,
     ]
 
-    if (notes) {
-        lines.push(`DESCRIPTION:${escapeCalendarText(notes)}`)
+    const description = notes?.trim()
+    if (description) {
+        lines.push(`DESCRIPTION:${escapeCalendarText(description)}`)
     }
 
     lines.push("END:VEVENT")

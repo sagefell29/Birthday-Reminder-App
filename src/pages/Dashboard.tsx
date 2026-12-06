@@ -5,7 +5,9 @@ import UpcomingEventCard from "@/components/UpcomingEventCard"
 import { useDashboard } from "@/hooks/useDashboard"
 
 import type { Birthday } from "@/types/birthday"
+import type { Anniversary } from "@/types/anniversary"
 import type { EventItem } from "@/types/eventItem"
+import { formatEventDate } from "@/utils/dateUtils"
 
 export default function Dashboard() {
 
@@ -17,6 +19,7 @@ export default function Dashboard() {
         mostCommonBirthdayMonth,
 
         // Anniversaries
+        todaysAnniversaries,
         totalAnniversaries,
         mostCommonAnniversaryMonth,
 
@@ -74,6 +77,46 @@ export default function Dashboard() {
                     />
 
                 </div>
+
+            </section>
+
+            <section>
+
+                <h2 className="mb-4 text-2xl font-semibold">
+                    Today's Anniversaries
+                </h2>
+
+                {todaysAnniversaries.length === 0 ? (
+
+                    <div className="rounded-lg border border-neutral-800 p-4">
+                        No anniversaries today.
+                    </div>
+
+                ) : (
+
+                    <div className="grid gap-4">
+
+                        {todaysAnniversaries.map(
+                            (anniversary: Anniversary) => (
+
+                                <div
+                                    key={anniversary.id}
+                                    className="rounded-lg border border-neutral-800 p-4"
+                                >
+                                    <h3 className="font-semibold">
+                                        {anniversary.title}
+                                    </h3>
+                                    <p className="text-sm text-neutral-400">
+                                        {formatEventDate(anniversary.date)}
+                                    </p>
+                                </div>
+
+                            )
+                        )}
+
+                    </div>
+
+                )}
 
             </section>
 
